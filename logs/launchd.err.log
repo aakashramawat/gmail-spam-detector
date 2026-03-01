@@ -1,0 +1,56 @@
+Traceback (most recent call last):
+  File "/Users/aakashr/Downloads/Personal/mail-spam-removal/classify_gmail.py", line 149, in <module>
+    main()
+  File "/Users/aakashr/Downloads/Personal/mail-spam-removal/classify_gmail.py", line 129, in main
+    classified, spam = classify_account(
+                       ^^^^^^^^^^^^^^^^^
+  File "/Users/aakashr/Downloads/Personal/mail-spam-removal/classify_gmail.py", line 77, in classify_account
+    messages = client.fetch_messages(query=query, max_results=max_results)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/aakashr/Downloads/Personal/mail-spam-removal/src/gmail_client.py", line 113, in fetch_messages
+    return [self.get_message(mid) for mid in ids]
+            ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/aakashr/Downloads/Personal/mail-spam-removal/src/gmail_client.py", line 91, in get_message
+    .execute()
+     ^^^^^^^^^
+  File "/Users/aakashr/Downloads/Personal/mail-spam-removal/.venv/lib/python3.12/site-packages/googleapiclient/_helpers.py", line 130, in positional_wrapper
+    return wrapped(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/aakashr/Downloads/Personal/mail-spam-removal/.venv/lib/python3.12/site-packages/googleapiclient/http.py", line 923, in execute
+    resp, content = _retry_request(
+                    ^^^^^^^^^^^^^^^
+  File "/Users/aakashr/Downloads/Personal/mail-spam-removal/.venv/lib/python3.12/site-packages/googleapiclient/http.py", line 222, in _retry_request
+    raise exception
+  File "/Users/aakashr/Downloads/Personal/mail-spam-removal/.venv/lib/python3.12/site-packages/googleapiclient/http.py", line 191, in _retry_request
+    resp, content = http.request(uri, method, *args, **kwargs)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/aakashr/Downloads/Personal/mail-spam-removal/.venv/lib/python3.12/site-packages/google_auth_httplib2.py", line 218, in request
+    response, content = self.http.request(
+                        ^^^^^^^^^^^^^^^^^^
+  File "/Users/aakashr/Downloads/Personal/mail-spam-removal/.venv/lib/python3.12/site-packages/httplib2/__init__.py", line 1727, in request
+    (response, content) = self._request(
+                          ^^^^^^^^^^^^^^
+  File "/Users/aakashr/Downloads/Personal/mail-spam-removal/.venv/lib/python3.12/site-packages/httplib2/__init__.py", line 1447, in _request
+    (response, content) = self._conn_request(conn, request_uri, method, body, headers)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/aakashr/Downloads/Personal/mail-spam-removal/.venv/lib/python3.12/site-packages/httplib2/__init__.py", line 1399, in _conn_request
+    response = conn.getresponse()
+               ^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/http/client.py", line 1428, in getresponse
+    response.begin()
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/http/client.py", line 331, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/http/client.py", line 292, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/socket.py", line 720, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/ssl.py", line 1251, in recv_into
+    return self.read(nbytes, buffer)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/ssl.py", line 1103, in read
+    return self._sslobj.read(len, buffer)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TimeoutError: The read operation timed out

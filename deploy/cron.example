@@ -1,0 +1,2 @@
+# Run every day at 02:00 local time
+0 2 * * * cd /Users/aakashr/Downloads/Personal/mail-spam-removal && /bin/zsh /Users/aakashr/Downloads/Personal/mail-spam-removal/scripts/run_spam_job.sh >> /Users/aakashr/Downloads/Personal/mail-spam-removal/logs/cron.log 2>&1

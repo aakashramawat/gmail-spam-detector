@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.aakashr.mailspam.daily</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/aakashr/Downloads/Personal/mail-spam-removal/.venv/bin/python</string>
+    <string>/Users/aakashr/Downloads/Personal/mail-spam-removal/classify_gmail.py</string>
+    <string>--accounts-config</string>
+    <string>/Users/aakashr/Downloads/Personal/mail-spam-removal/accounts.json</string>
+    <string>--model</string>
+    <string>/Users/aakashr/Downloads/Personal/mail-spam-removal/models/spam_model.joblib</string>
+    <string>--query</string>
+    <string>in:inbox newer_than:1d</string>
+    <string>--threshold</string>
+    <string>0.85</string>
+    <string>--apply</string>
+  </array>
+
+  <key>WorkingDirectory</key>
+  <string>/Users/aakashr/Downloads/Personal/mail-spam-removal</string>
+
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>2</integer>
+    <key>Minute</key>
+    <integer>0</integer>
+  </dict>
+
+  <key>StandardOutPath</key>
+  <string>/Users/aakashr/Downloads/Personal/mail-spam-removal/logs/launchd.out.log</string>
+
+  <key>StandardErrorPath</key>
+  <string>/Users/aakashr/Downloads/Personal/mail-spam-removal/logs/launchd.err.log</string>
+
+  <key>RunAtLoad</key>
+  <false/>
+</dict>
+</plist>
